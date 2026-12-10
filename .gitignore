@@ -15,6 +15,7 @@ release
 release-final
 release-desktop
 release-desktop-final
+release-installer
 *.local
 
 # Editor directories and files

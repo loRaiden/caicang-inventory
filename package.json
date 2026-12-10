@@ -9,6 +9,7 @@
     "dev": "npm run build && electron .",
     "build": "tsc -b && vite build && esbuild server/index.ts --bundle --platform=node --format=cjs --external:node:* --outfile=electron-dist/server.cjs",
     "build:desktop": "npm run build && electron-builder --win portable --x64",
+    "build:installer": "npm run build && electron-builder --win nsis --x64 -c.directories.output=release-installer",
     "lint": "eslint .",
     "start": "electron .",
     "test": "tsx server/test.ts"
@@ -115,6 +116,17 @@
         }
       ],
       "artifactName": "材仓管家-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "材仓管家",
+      "uninstallDisplayName": "材仓管家",
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "材仓管家-安装版-${version}-${arch}.${ext}"
     },
     "asar": true,
     "npmRebuild": false

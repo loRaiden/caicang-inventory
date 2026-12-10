@@ -45,10 +45,24 @@ npm run build:desktop
 - 迁移时请关闭软件并整体复制 `data` 文件夹。
 - 桌面版不会自动填充演示数据，首次启动得到空数据库。
 
+## 打包 Windows 安装版（启动更快）
+
+```bash
+npm run build:installer
+```
+
+生成文件：`release-installer/材仓管家-安装版-1.0.0-x64.exe`。
+
+- 安装时解压一次，后续启动无需像便携版一样重复解压。
+- 默认按当前用户安装，并创建桌面和开始菜单快捷方式。
+- 安装版数据保存在 `%APPDATA%/caicang-inventory/data/warehouse.db`。
+- 卸载时默认保留业务数据；便携版与安装版可以同时使用，但不要同时运行。
+
 ## 数据与备份
 
 - 开发版数据库：项目目录下的 `data/warehouse.db`。
 - 便携版数据库：exe 同目录下的 `data/warehouse.db`。
+- 安装版数据库：`%APPDATA%/caicang-inventory/data/warehouse.db`。
 - 同目录的 `warehouse.db-wal`、`warehouse.db-shm` 是 SQLite 运行文件，不要单独复制或删除。
 - 点击桌面窗口右上角“下载数据备份”获取完整数据库文件。
 - 恢复前先关闭软件，备份当前 `data` 目录，再用备份文件替换 `data/warehouse.db`，最后重新启动。
