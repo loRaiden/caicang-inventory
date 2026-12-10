@@ -2,6 +2,13 @@
 
 材仓管家是一个仅提供 Windows 桌面端的材料进销存系统，基于 Electron、React、Express 和 SQLite。桌面窗口内提供完整操作界面，不提供独立网页版、局域网访问或公网访问入口。
 
+## 下载成品
+
+前往 [GitHub Releases](https://github.com/loRaiden/caicang-inventory/releases/tag/v1.0.0) 下载 Windows 64 位安装包：
+
+- `caicang-inventory-1.0.0-x64-portable.exe`：便携版，免安装，双击即用。
+- `caicang-inventory-1.0.0-x64-setup.exe`：安装版，安装后启动更快。
+
 ## 功能
 
 - 材料编码、名称、种类、规格、基础单位、采购包装换算、默认零售价和低库存预警
