@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --teal-700: 0.48 0.09 190;
+    --teal-800: 0.40 0.08 190;
+    --teal-50: 0.96 0.02 190;
+    --slate-900: 0.25 0.03 250;
+    --slate-50: 0.98 0.01 250;
+    --white-warm: 0.995 0.002 150;
+
+    --brand: var(--teal-700);
+    --brand-hover: var(--teal-800);
+    --brand-soft: var(--teal-50);
+    --ink: var(--slate-900);
+    --canvas: var(--slate-50);
+    --surface: var(--white-warm);
+
+    --button-primary-bg: var(--brand);
+    --button-primary-hover: var(--brand-hover);
+
+    --background: 150 14% 99%;
+    --foreground: 222 47% 15%;
+    --card: 150 14% 99%;
+    --card-foreground: 222 47% 15%;
+    --popover: 150 14% 99%;
+    --popover-foreground: 222 47% 15%;
+    --primary: 174 84% 24%;
+    --primary-foreground: 150 14% 99%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 15%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 42%;
+    --accent: 174 45% 95%;
+    --accent-foreground: 174 84% 20%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 99%;
+    --border: 214 28% 90%;
+    --input: 214 28% 86%;
+    --ring: 174 84% 30%;
+    --radius: 0.625rem;
+    --sidebar-background: 150 14% 99%;
+    --sidebar-foreground: 222 47% 15%;
+    --sidebar-primary: 174 84% 24%;
+    --sidebar-primary-foreground: 150 14% 99%;
+    --sidebar-accent: 174 45% 95%;
+    --sidebar-accent-foreground: 174 84% 20%;
+    --sidebar-border: 214 28% 90%;
+    --sidebar-ring: 174 84% 30%;
+  }
+
+  * { @apply border-border; }
+  html { @apply bg-canvas; }
+  body {
+    @apply m-0 bg-canvas text-foreground antialiased;
+    font-family: "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  button, a, input, select, textarea { @apply outline-none; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  button:not(:disabled), select:not(:disabled) { @apply cursor-pointer; }
+  :focus-visible { @apply ring-2 ring-brand ring-offset-2 ring-offset-canvas; }
+  ::selection { background: oklch(0.88 0.05 190); }
+}
+
+@layer components {
+  .button-primary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-brand px-4 text-sm font-semibold text-white shadow-sm transition-colors duration-150 hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .button-secondary {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-surface px-4 text-sm font-medium text-slate-700 transition-colors duration-150 hover:border-slate-400 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .button-ghost {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 text-sm font-medium text-brand transition-colors duration-150 hover:bg-brand-soft;
+  }
+  .icon-button {
+    @apply inline-grid size-11 shrink-0 place-items-center rounded-lg text-slate-600 transition-colors duration-150 hover:bg-slate-100 hover:text-ink;
+  }
+  .nav-item {
+    @apply flex min-h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium text-slate-600 transition-colors duration-150 hover:bg-slate-100 hover:text-ink;
+  }
+  .nav-item-active { @apply bg-brand-soft font-semibold text-brand hover:bg-brand-soft hover:text-brand; }
+  .panel { @apply rounded-xl border border-slate-200/90 bg-surface shadow-[0_1px_2px_rgba(15,23,42,0.025)]; }
+  .stat-card { @apply rounded-xl border border-slate-200/90 bg-surface p-5 shadow-[0_1px_2px_rgba(15,23,42,0.025)]; }
+  .stat-label { @apply flex items-center gap-2 text-sm font-medium text-slate-500; }
+  .stat-value { @apply mt-3 text-[26px] font-bold leading-8 tracking-tight text-ink; }
+  .stat-unit { @apply ml-1 text-sm font-medium text-slate-500; }
+  .stat-note { @apply mt-2 truncate text-xs text-slate-500; }
+  .section-title { @apply text-base font-semibold text-ink; }
+  .section-subtitle { @apply mt-1 text-xs text-slate-500; }
+  .field-label { @apply flex flex-col gap-2 text-sm font-medium text-slate-700; }
+  .field-input {
+    @apply min-h-11 w-full rounded-lg border border-slate-300 bg-surface px-3 py-2 text-base text-slate-800 placeholder:text-slate-400 transition-colors duration-150 focus:border-brand focus:ring-2 focus:ring-brand/15 md:text-sm;
+  }
+  .data-table { @apply w-full border-collapse text-left text-sm; }
+  .data-table th { @apply bg-slate-50 px-5 py-3 text-xs font-semibold text-slate-500; }
+  .data-table td { @apply border-t border-slate-100 px-5 py-4 text-slate-600; }
+  .data-table tbody tr { @apply transition-colors hover:bg-slate-50/80; }
+  .status-normal { @apply inline-flex whitespace-nowrap rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700; }
+  .status-warning { @apply inline-flex whitespace-nowrap rounded-full bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-800; }
+  .status-sale { @apply inline-flex whitespace-nowrap rounded-full bg-orange-50 px-2.5 py-1 text-xs font-medium text-orange-700; }
+  .empty-state { @apply flex min-h-72 flex-col items-center justify-center gap-3 p-8 text-center; }
+  .empty-state h2 { @apply text-base font-semibold text-slate-800; }
+  .empty-state p { @apply max-w-md text-sm text-slate-500; }
+  .error-banner { @apply flex flex-wrap items-center justify-between gap-3 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700; }
+  .error-banner button { @apply min-h-11 font-semibold underline; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
